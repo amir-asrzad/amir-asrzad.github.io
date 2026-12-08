@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amir Asrzad</title>
+  <style>
+    /* ==========================================================================
+       Reset & Base Typography
+       Clean white academic/personal minimalist aesthetic
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #222222;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #1a56db;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: #0f3a9c;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       Top Navigation Menu
+       ========================================================================== */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .nav-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .site-brand {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #111111;
+      letter-spacing: -0.01em;
+    }
+
+    .site-brand:hover {
+      text-decoration: none;
+      color: #111111;
+    }
+
+    nav.top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    nav.top-nav a {
+      color: #4a4a4a;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav.top-nav a:hover {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       Main Container & Hero / About Section
+       ========================================================================== */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section {
+      padding: 2.25rem 0;
+      border-bottom: 1px solid #eeeeee;
+      scroll-margin-top: 4.25rem;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* About / Hero Layout */
+    #about {
+      padding-top: 1rem;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 2.25rem;
+    }
+
+    .profile-photo-wrapper {
+      flex-shrink: 0;
+    }
+
+    .profile-photo {
+      width: 175px;
+      height: 220px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 6px;
+      border: 1px solid #e5e5e5;
+      display: block;
+    }
+
+    .hero-info h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-affiliation {
+      font-size: 0.98rem;
+      color: #444444;
+      margin-bottom: 1rem;
+    }
+
+    .hero-affiliation p {
+      margin-bottom: 0.15rem;
+    }
+
+    .about-details {
+      margin-top: 1.1rem;
+      font-size: 0.95rem;
+      color: #333333;
+    }
+
+    .about-details p {
+      margin-bottom: 0.55rem;
+    }
+
+    .about-details strong {
+      color: #111111;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       Section Headings & Subheadings
+       ========================================================================== */
+    h2.section-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #111111;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.25rem;
+    }
+
+    h3.subsection-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #222222;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    h3.subsection-title:first-of-type {
+      margin-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       Entry Cards / Lists (Experience, Education, Projects/Research)
+       ========================================================================== */
+    .entry {
+      margin-bottom: 1.35rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      color: #111111;
+      font-size: 0.98rem;
+    }
+
+    .entry-date {
+      font-size: 0.88rem;
+      color: #666666;
+      white-space: nowrap;
+    }
+
+    .entry-subtitle {
+      font-size: 0.93rem;
+      color: #444444;
+      margin-bottom: 0.35rem;
+    }
+
+    ul.clean-list {
+      margin-left: 1.25rem;
+      color: #333333;
+      font-size: 0.94rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    ul.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Course evaluation sub-items */
+    .course-block {
+      margin-bottom: 0.95rem;
+      font-size: 0.94rem;
+    }
+
+    .course-title {
+      font-weight: 600;
+      color: #1f1f1f;
+      margin-bottom: 0.2rem;
+    }
+
+    .course-evals {
+      color: #444444;
+      padding-left: 1rem;
+    }
+
+    .course-evals span {
+      display: inline-block;
+      margin-right: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       Skills & Tags
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group {
+      background-color: #fafafa;
+      border: 1px solid #eeeeee;
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+    }
+
+    .skill-group h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-group p {
+      font-size: 0.93rem;
+      color: #333333;
+    }
+
+    /* ==========================================================================
+       Interests & Contact
+       ========================================================================== */
+    .empty-note {
+      font-size: 0.94rem;
+      color: #555555;
+    }
+
+    .contact-box {
+      font-size: 0.95rem;
+      color: #333333;
+    }
+
+    .contact-box p {
+      margin-bottom: 0.4rem;
+    }
+
+    footer.site-footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+      border-top: 1px solid #eeeeee;
+      font-size: 0.85rem;
+      color: #777777;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       Responsive Adjustments
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .hero-grid {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+      }
+
+      .profile-photo {
+        width: 150px;
+        height: 190px;
+      }
+
+      nav.top-nav {
+        gap: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Menu -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#about" class="site-brand">Amir Asrzad</a>
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         ABOUT SECTION
+         ====================================================================== -->
+    <section id="about">
+      <div class="hero-grid">
+        <div class="profile-photo-wrapper">
+          <img src="photo.jpg" alt="Amir Asrzad" class="profile-photo" />
+        </div>
+        <div class="hero-info">
+          <h1>Amir Asrzad</h1>
+          <div class="hero-affiliation">
+            <p>Ph.D. Candidate in Business Administration, Management Information Systems (Expected Graduation: May 2027)</p>
+            <p>Department of Operations &amp; Information Systems</p>
+            <p>Manning School of Business, University of Massachusetts Lowell</p>
+          </div>
+          <div class="about-details">
+            <p><strong>Research Areas of Interest:</strong> Explainable AI, Interpretable Machine Learning, Human-AI Decision Making, Large Language Models</p>
+            <p><strong>Methodologies:</strong> Machine Learning, Text Mining, Econometrics, Optimization</p>
+            <p><strong>Teaching Interests:</strong> Business Analytics, Machine Learning, Data Mining, Data/Text Analytics, Database Management Systems, Business Information Systems, Big Data, Business Statistics, Statistical Methods, Regression Models, Multivariate Statistics, Computer Programming (in Python, R, C++, SQL), Optimization, Decision Analysis</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EXPERIENCE SECTION
+         ====================================================================== -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+
+      <h3 class="subsection-title">Teaching Experience — Instructor, University of Massachusetts Lowell</h3>
+
+      <div class="course-block">
+        <div class="course-title">MIST 4060 - Data Mining for Business Intelligence (Undergraduate, In-person)</div>
+        <div class="course-evals">
+          <span>Spring 2026 — Evaluation: 4.3/5</span>
+          <span>Fall 2025 — Evaluation: 4.4/5</span>
+          <span>Spring 2025 — Evaluation: 4.3/5</span>
+          <span>Fall 2024 — Evaluation: 4.1/5</span>
+        </div>
+      </div>
+
+      <div class="course-block">
+        <div class="course-title">MIST 3030 - Database Management Systems (Undergraduate, Online)</div>
+        <div class="course-evals">
+          <span>Summer 2026 — Evaluation: 4.6/5</span>
+          <span>Summer 2025 — Evaluation: 4.9/5</span>
+          <span>Summer 2024 — Evaluation: 4.5/5</span>
+          <span>Summer 2023 — Evaluation: 4.0/5</span>
+        </div>
+      </div>
+
+      <div class="course-block">
+        <div class="course-title">MIST 2010 - Business Information Systems (Undergraduate, In-person)</div>
+        <div class="course-evals">
+          <span>Spring 2026 — Evaluation: 4.3/5</span>
+          <span>Fall 2025 — Evaluation: 4.2/5</span>
+          <span>Spring 2024 — Evaluation: 4.3/5</span>
+          <span>Fall 2023 — Evaluation: 4.0/5</span>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Teaching Assistant, University of Massachusetts Lowell</h3>
+      <ul class="clean-list">
+        <li>Advanced Machine Learning, Graduate, Spring 2023</li>
+        <li>Management Information Systems, Undergraduate, Spring 2023, Fall 2022</li>
+        <li>Statistics for Predictive Analytics, Graduate, Fall 2022</li>
+        <li>Systems Analysis and Design, Undergraduate, Spring 2022</li>
+        <li>Operations Management, Undergraduate, Fall 2021</li>
+        <li>Operations Fundamentals, Undergraduate, Fall 2021</li>
+      </ul>
+
+      <h3 class="subsection-title">Industry Experience</h3>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Venture Partner and Senior Business Analyst</span>
+          <span class="entry-date">2016–2020</span>
+        </div>
+        <div class="entry-subtitle">Bahman Capital, Tehran, Iran</div>
+        <ul class="clean-list">
+          <li>Led strategic analysis for investment decisions, optimizing portfolio performance.</li>
+          <li>Developed data-driven models for market trend forecasting and risk assessment.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Director of Project Management Office</span>
+          <span class="entry-date">2014–2016</span>
+        </div>
+        <div class="entry-subtitle">Mellat Bank, Tehran, Iran</div>
+        <ul class="clean-list">
+          <li>Oversaw project portfolios, ensuring alignment with organizational objectives.</li>
+          <li>Implemented process improvements, reducing project delivery times by 15%.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Project Management Officer</span>
+          <span class="entry-date">2011–2014</span>
+        </div>
+        <div class="entry-subtitle">Mellat Bank, Tehran, Iran</div>
+        <ul class="clean-list">
+          <li>Coordinated cross-functional teams to deliver banking system upgrades.</li>
+          <li>Conducted risk analysis and resource allocation for multi-million-dollar projects.</li>
+        </ul>
+      </div>
+
+      <h3 class="subsection-title">Journal and Conference Paper Reviewer &amp; Service</h3>
+      <ul class="clean-list">
+        <li><strong>Journals:</strong> Information Systems Management, Information Systems Frontiers, Journal of Data and Information Quality</li>
+        <li><strong>Conferences:</strong> International Conference on Information Systems (ICIS), Pacific Asia Conference on Information Systems (PACIS), Workshop on Information Technologies and Systems (WITS), Americas Conference on Information Systems (AMCIS), Northeast Decision Sciences Institute Annual Meeting (NEDSI), INFORMS Workshop on Data Science (DS), Pre-ICIS Special Interest Group on Decision Support and Analytics (SIGDSA) Symposium</li>
+        <li><strong>Volunteer:</strong> Americas Conference on Information Systems (AMCIS 2026)</li>
+      </ul>
+
+      <h3 class="subsection-title">Academic and Professional Association Memberships</h3>
+      <ul class="clean-list">
+        <li>Association for Information Systems (AIS)</li>
+        <li>Institute for Operations Research and Management Science (INFORMS)</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================================
+         PROJECTS (RESEARCH, PUBLICATIONS & PRESENTATIONS) SECTION
+         ====================================================================== -->
+    <section id="projects">
+      <h2 class="section-title">Projects &amp; Research</h2>
+
+      <h3 class="subsection-title">Under Review / Working Papers</h3>
+      <ul class="clean-list">
+        <li>Asrzad, A., Li, X.-B., &amp; Sarkar, S. <em>Credible and Risk-Sensitive Counterfactual Explanations for Machine Learning Model Predictions</em>. MIS Quarterly Second-Round Revise &amp; Resubmit (revision in preparation).</li>
+        <li>Asrzad, A., Li, X.-B., &amp; Zhang, J. <em>Interpreting Black-Box Outcomes with Missing Inputs: A SHAP-Based Counterfactual Explanation Method</em>. In preparation for submission to JMIS. [Accepted to ICIS 2026].</li>
+        <li>Asrzad, A., Tripathi, S., &amp; Li, X.-B. <em>Dual Cues of Uncertainty: How Epistemic and Aleatoric Signals Shape Trust in AI</em>. In preparation for submission to JAIS. [Accepted to AMCIS 2026].</li>
+      </ul>
+
+      <h3 class="subsection-title">Published Conference Proceedings</h3>
+      <ul class="clean-list">
+        <li>Asrzad, A., Li, X.-B., &amp; Zhang, J. (2026). Counterfactual Explanations for AI Model Predictions with Missing Inputs. <em>Proceedings of the 47th International Conference on Information Systems (ICIS 2026)</em>, Lisbon, Portugal, December 2026.</li>
+        <li>Asrzad, A., Tripathi, S., &amp; Li, X.-B. (2026). More Than Confidence Scores: Do Different Types of Uncertainty Matter for Trust in AI? <em>Proceedings of the 32nd Americas Conference on Information Systems (AMCIS 2026)</em>.</li>
+        <li>Asrzad, A., Li, X.-B., &amp; Sarkar, S. (2024). Risk-Sensitive Counterfactual Explanations for AI Model Predictions. <em>Proceedings of the 45th International Conference on Information Systems (ICIS 2024)</em>, Bangkok, Thailand, December 2024.</li>
+        <li>Asrzad, A., &amp; Li, X.-B. (2023). Counterfactual Explanations for Incorrect Predictions Made by AI Models. <em>Proceedings of the 44th International Conference on Information Systems (ICIS 2023)</em>, Hyderabad, India, December 2023.</li>
+      </ul>
+
+      <h3 class="subsection-title">Refereed Conference Papers</h3>
+      <ul class="clean-list">
+        <li>Asrzad, A., Li, X.-B., &amp; Zhang, J. (2025). Counterfactual Explanations for Machine Learning Model Predictions with Missing Data. To be presented at the <em>35th Workshop on Information Technologies and Systems (WITS 2025)</em>, Nashville, TN, December 2025.</li>
+        <li>Asrzad, A., Tripathi, S., &amp; Li, X.-B. (2025). Layers of Uncertainty: How Aleatoric and Epistemic Cues Shape Trust in Human-AI Collaboration. Presented at the <em>2025 Pre-ICIS SIGDSA Symposium (SIGDSA 2025)</em>.</li>
+        <li>Asrzad, A., Li, X.-B., &amp; Zhang, J. (2025). Interpreting Black-Box Outcomes with Missing Inputs: A SHAP-Based Counterfactual Explanation Method. Presented at the <em>2025 Conference on Information Systems and Technology (CIST 2025)</em>, Atlanta, GA, October 2025.</li>
+        <li>Asrzad, A., Li, X.-B., &amp; Sarkar, S. (2024). Risk-Sensitive Counterfactual Explanations for Machine Learning Model Predictions. Presented at the <em>2024 Conference on Information Systems and Technology (CIST 2024)</em>, Seattle, WA, October 2024.</li>
+        <li>Asrzad, A., Tripathi, S., &amp; Li, X.-B. (2024). Human-AI Collaboration in the Face of Epistemic and Aleatoric Uncertainty. Presented at the <em>34th Workshop on Information Technologies and Systems (WITS 2024)</em>, Bangkok, Thailand, December 2024.</li>
+        <li>Asrzad, A., Tripathi, S., &amp; Li, X.-B. (2024). The Uncertainty Factor: How Humans Navigate Epistemic and Aleatoric Uncertainty in AI-Assisted Decisions. To be presented at the <em>2024 INFORMS Workshop on Data Science (DS 2024)</em>, Seattle, WA, October 2024.</li>
+        <li>Asrzad, A., Li, X.-B., &amp; Zhang, J. (2024). Enhancing Decision-Making with Explainable AI: Addressing Uncertainty in Missing Data. Presented at the <em>2024 INFORMS Workshop on Data Science (DS 2024)</em>, Seattle, WA, October 2024.</li>
+        <li>Asrzad, A., Tripathi, S., &amp; Li, X.-B. (2024). Navigating Epistemic and Aleatoric Uncertainty in AI-Driven Decisions. Presented at the <em>2024 New England Association for Information Systems Annual Conference (NEAIS 2024)</em>, Worcester, MA, October 2024.</li>
+        <li>Asrzad, A., &amp; Li, X.-B. (2023). Counterfactual Explanations for Incorrect Predictions from Machine Learning Models. Presented at the <em>2023 Conference on Information Systems and Technology (CIST 2023)</em>, Phoenix, AZ, October 2023.</li>
+        <li>Asrzad, A., &amp; Li, X.-B. (2023). Explaining Black-Box Model Predictions with Missing Data. Presented at the <em>2023 INFORMS Workshop on Data Science (DS 2023)</em>, Phoenix, AZ, October 2023.</li>
+        <li>Asrzad, A., &amp; Li, X.-B. (2023). From Mistakes to Insights: Counterfactual Explanations for Incorrect Machine Learning Predictions. Presented at the <em>2023 New England Association for Information Systems Annual Conference (NEAIS 2023)</em>, Durham, NH, October 2023.</li>
+      </ul>
+
+      <h3 class="subsection-title">Presentations and Invited Talks</h3>
+      <ul class="clean-list">
+        <li>Asrzad, A. (2024). Toward Trustworthy AI: Mitigating Misleading Explanation's Risk in Machine Learning Predictions. To be presented at the Machine Learning Explainability and Interpretability session, <em>2024 INFORMS Annual Meeting</em>, Seattle, WA, October 2024.</li>
+        <li>Asrzad, A. (2023). Counterfactual Explanations for Incorrect Predictions Made by Machine Learning Models. Presented at the <em>2023 INFORMS Annual Meeting</em>, Phoenix, AZ, October 2023.</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================================
+         SKILLS SECTION
+         ====================================================================== -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Programming</h3>
+          <p>Python, R, C++</p>
+        </div>
+        <div class="skill-group">
+          <h3>Statistical Analysis</h3>
+          <p>STATA, SAS</p>
+        </div>
+        <div class="skill-group">
+          <h3>Database</h3>
+          <p>MySQL, Access</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EDUCATION SECTION
+         ====================================================================== -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">University of Massachusetts Lowell, Lowell, MA</span>
+          <span class="entry-date">2021–Present</span>
+        </div>
+        <div class="entry-subtitle">Ph.D. in Business Administration, Management Information Systems (Expected Graduation: May 2027)</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Sharif University of Technology, Tehran, Iran</span>
+          <span class="entry-date">2010–2013</span>
+        </div>
+        <div class="entry-subtitle">M.Sc. in Socio-Economic System Engineering, Graduate School of Management and Economics</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Sharif University of Technology, Tehran, Iran</span>
+          <span class="entry-date">2005–2010</span>
+        </div>
+        <div class="entry-subtitle">B.Sc. in Industrial Engineering</div>
+      </div>
+
+      <h3 class="subsection-title">Awards and Honors</h3>
+      <ul class="clean-list">
+        <li>Department Teaching Excellence Award for Ph.D. Students, University of Massachusetts Lowell, 2025</li>
+        <li>Accepted to the AMCIS 2026 Doctoral Consortium</li>
+        <li>Accepted to INFORMS Information Systems Society Doctoral Consortium, 2025</li>
+        <li>Accepted to the Doctoral Consortium, HICSS 2025</li>
+        <li>Student Scholarship, INFORMS Workshop on Data Science, 2024</li>
+        <li>Ranked in the top 1% in the National University Entrance Exam, Iran, 2005</li>
+      </ul>
+
+      <h3 class="subsection-title">Selected Ph.D. Level Coursework</h3>
+      <ul class="clean-list">
+        <li>Advanced Machine Learning (A+)</li>
+        <li>Multivariate Statistics (A+)</li>
+        <li>Econometrics I and II (A)</li>
+        <li>Data Analytics (A)</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================================
+         INTERESTS SECTION
+         ====================================================================== -->
+    <section id="interests">
+      <h2 class="section-title">Interests</h2>
+      <p class="empty-note">None listed.</p>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-box">
+        <p><strong>Email:</strong> <a href="mailto:Amir_Asrzad@uml.edu">Amir_Asrzad@uml.edu</a></p>
+        <p>Department of Operations &amp; Information Systems</p>
+        <p>Manning School of Business, University of Massachusetts Lowell</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; Amir Asrzad
+  </footer>
+
+</body>
+</html>
